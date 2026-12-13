@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+}
+
+@layer base {
+  :root {
+    --brand-navy: #101C35;
+    --brand-blue: #1677FF;
+    --brand-teal: #16B8A6;
+
+    --bg-canvas: #f3f6fb;
+    --bg-surface: #ffffff;
+    --bg-recessed: #ebf0f7;
+    --border-hairline: rgba(16, 28, 53, 0.08);
+    --text-primary: #101C35;
+    --text-secondary: #41506b;
+    --text-muted: #64748b;
+  }
+
+  .dark {
+    --bg-canvas: #081020;
+    --bg-surface: #101C35;
+    --bg-recessed: #162544;
+    --border-hairline: rgba(255, 255, 255, 0.10);
+    --text-primary: #f3f7ff;
+    --text-secondary: #a8b8d6;
+    --text-muted: #7c90b4;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.022em;
+    line-height: 1.22;
+  }
+}
+
+@layer utilities {
+  .font-mono-tabular,
+  .font-metric,
+  .tabular-nums {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: 'tnum' 1, 'lnum' 1;
+  }
+}
+
+.recharts-wrapper,
+.recharts-legend-item-text,
+.recharts-tooltip-wrapper {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.recharts-cartesian-axis-tick-value,
+.recharts-cartesian-axis-tick-value tspan {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Subtle ambient radial illumination using Midnight Navy, Electric Blue, and Teal */
+@keyframes ambientDriftPrimary {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(2.5%, 1.8%, 0) scale(1.05);
+    opacity: 0.96;
+  }
+}
+
+@keyframes ambientDriftSecondary {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-2.2%, -1.5%, 0) scale(1.04);
+    opacity: 0.92;
+  }
+}
+
+@keyframes networkSignalFlow {
+  from {
+    stroke-dashoffset: 360;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes nodeBreath {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.16);
+  }
+}
+
+.bg-orb-primary {
+  animation: ambientDriftPrimary 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.bg-orb-secondary {
+  animation: ambientDriftSecondary 26s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.network-pulse-line {
+  stroke-dasharray: 18 220;
+  animation: networkSignalFlow 14s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.network-pulse-line-delayed {
+  stroke-dasharray: 14 260;
+  animation: networkSignalFlow 18s linear infinite reverse;
+  will-change: stroke-dashoffset;
+}
+
+.network-node-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodeBreath 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Apple-inspired clean range sliders */
+input[type='range'].apple-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+input[type='range'].apple-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #1677FF;
+  box-shadow: 0 2px 6px rgba(16, 28, 53, 0.24);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease;
+}
+
+input[type='range'].apple-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+  box-shadow: 0 3px 8px rgba(22, 119, 255, 0.35);
+}
+
+input[type='range'].apple-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(22, 119, 255, 0.22), 0 2px 6px rgba(16, 28, 53, 0.22);
+}
+
+input[type='range'].apple-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #1677FF;
+  box-shadow: 0 2px 6px rgba(16, 28, 53, 0.24);
+}
+
+/* Leaflet map polish & Midnight Navy dark mode integration */
+.leaflet-container,
+.leaflet-tooltip,
+.leaflet-popup-content {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+.leaflet-container {
+  background: #e5ecf4;
+}
+
+.dark .leaflet-container {
+  background: #0c162b;
+}
+
+.dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(192deg) brightness(0.88) contrast(0.94) saturate(0.42);
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.84) !important;
+  backdrop-filter: blur(8px);
+  color: #41506b !important;
+  border-top-left-radius: 8px;
+  padding: 2px 6px !important;
+}
+
+.dark .leaflet-control-attribution {
+  background: rgba(16, 28, 53, 0.88) !important;
+  color: #a8b8d6 !important;
+}
+
+.dark .leaflet-control-attribution a {
+  color: #60a5fa !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px !important;
+  box-shadow: 0 12px 30px -8px rgba(16, 28, 53, 0.24) !important;
+  border: 1px solid rgba(16, 28, 53, 0.08);
+  padding: 2px !important;
+}
+
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background: #101C35 !important;
+  color: #f3f7ff !important;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px !important;
+}
+
+.custom-div-icon {
+  background: transparent;
+  border: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-orb-primary,
+  .bg-orb-secondary,
+  .network-pulse-line,
+  .network-pulse-line-delayed,
+  .network-node-halo {
+    animation: none !important;
+  }
+}

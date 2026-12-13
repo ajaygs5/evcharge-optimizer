@@ -1,0 +1,29 @@
+{
+  "name": "evcharge-optimizer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "EVCharge Optimizer - EV Charging Station Placement Optimization Using Heuristic Algorithms",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/optimizer.test.js"
+  },
+  "dependencies": {
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "framer-motion": "^11.18.2",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.475.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.9",
+    "vite": "^6.2.0"
+  }
+}
